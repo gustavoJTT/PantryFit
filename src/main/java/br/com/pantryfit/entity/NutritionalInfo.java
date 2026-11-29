@@ -22,6 +22,18 @@ public abstract class NutritionalInfo {
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal fibers;
 
+    protected NutritionalInfo() {
+    }
+
+    protected NutritionalInfo(BigDecimal calories, BigDecimal proteins,
+            BigDecimal carbohydrates, BigDecimal fats, BigDecimal fibers) {
+        this.calories = calories;
+        this.proteins = proteins;
+        this.carbohydrates = carbohydrates;
+        this.fats = fats;
+        this.fibers = fibers;
+    }
+
     public BigDecimal getCalories() {
         return calories;
     }

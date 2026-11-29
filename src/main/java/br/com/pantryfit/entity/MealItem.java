@@ -42,13 +42,9 @@ public class MealItem extends NutritionalInfo {
     public MealItem(String name, Boolean fromPantry, BigDecimal calories,
             BigDecimal proteins, BigDecimal carbohydrates, BigDecimal fats,
             BigDecimal fibers, BigDecimal quantityG) {
+        super(calories, proteins, carbohydrates, fats, fibers);
         this.name = name;
         this.fromPantry = fromPantry;
-        this.calories = calories;
-        this.proteins = proteins;
-        this.carbohydrates = carbohydrates;
-        this.fats = fats;
-        this.fibers = fibers;
         if (quantityG != null) {
             this.quantityG = quantityG;
         }

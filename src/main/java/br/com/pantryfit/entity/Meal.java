@@ -49,14 +49,10 @@ public class Meal extends NutritionalInfo {
     public Meal(String name, LocalTime time, String period, BigDecimal calories,
             BigDecimal proteins, BigDecimal carbohydrates, BigDecimal fats,
             BigDecimal fibers, Integer iconCodePoint) {
+        super(calories, proteins, carbohydrates, fats, fibers);
         this.name = name;
         this.time = time;
         this.period = period;
-        this.calories = calories;
-        this.proteins = proteins;
-        this.carbohydrates = carbohydrates;
-        this.fats = fats;
-        this.fibers = fibers;
         this.iconCodePoint = iconCodePoint;
     }
 
