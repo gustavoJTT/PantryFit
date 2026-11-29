@@ -1,0 +1,23 @@
+name: Code Duplication
+
+on:
+  pull_request:
+  push:
+
+jobs:
+  cpd:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Check duplicated code
+        run: ./mvnw --batch-mode --no-transfer-progress pmd:cpd-check

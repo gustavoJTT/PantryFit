@@ -33,6 +33,7 @@
 		<hibernate-validator.version>9.1.4.Final</hibernate-validator.version>
 		<dependency-check.version>13.0.0</dependency-check.version>
 		<maven-checkstyle-plugin.version>3.6.0</maven-checkstyle-plugin.version>
+		<maven-pmd-plugin.version>3.28.0</maven-pmd-plugin.version>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -99,6 +100,26 @@
 					<failOnViolation>true</failOnViolation>
 					<failsOnError>true</failsOnError>
 				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-pmd-plugin</artifactId>
+				<version>${maven-pmd-plugin.version}</version>
+				<configuration>
+					<failOnViolation>true</failOnViolation>
+					<printFailingErrors>true</printFailingErrors>
+					<minimumTokens>100</minimumTokens>
+					<ignoreAnnotations>true</ignoreAnnotations>
+				</configuration>
+				<executions>
+					<execution>
+						<id>check-duplicate-code</id>
+						<phase>verify</phase>
+						<goals>
+							<goal>cpd-check</goal>
+						</goals>
+					</execution>
+				</executions>
 			</plugin>
 			<plugin>
 				<groupId>org.owasp</groupId>
