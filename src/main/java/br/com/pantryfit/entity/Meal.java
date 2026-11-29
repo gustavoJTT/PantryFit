@@ -18,7 +18,7 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "meals")
-public class Meal {
+public class Meal extends NutritionalInfo {
 
     @Id
     @GeneratedValue
@@ -32,21 +32,6 @@ public class Meal {
 
     @Column(nullable = false)
     private String period;
-
-    @Column(nullable = false, precision = 10, scale = 2)
-    private BigDecimal calories;
-
-    @Column(nullable = false, precision = 10, scale = 2)
-    private BigDecimal proteins;
-
-    @Column(nullable = false, precision = 10, scale = 2)
-    private BigDecimal carbohydrates;
-
-    @Column(nullable = false, precision = 10, scale = 2)
-    private BigDecimal fats;
-
-    @Column(nullable = false, precision = 10, scale = 2)
-    private BigDecimal fibers;
 
     @Column(name = "icon_code_point")
     private Integer iconCodePoint;
@@ -111,46 +96,6 @@ public class Meal {
 
     public void setPeriod(String period) {
         this.period = period;
-    }
-
-    public BigDecimal getCalories() {
-        return calories;
-    }
-
-    public void setCalories(BigDecimal calories) {
-        this.calories = calories;
-    }
-
-    public BigDecimal getProteins() {
-        return proteins;
-    }
-
-    public void setProteins(BigDecimal proteins) {
-        this.proteins = proteins;
-    }
-
-    public BigDecimal getCarbohydrates() {
-        return carbohydrates;
-    }
-
-    public void setCarbohydrates(BigDecimal carbohydrates) {
-        this.carbohydrates = carbohydrates;
-    }
-
-    public BigDecimal getFats() {
-        return fats;
-    }
-
-    public void setFats(BigDecimal fats) {
-        this.fats = fats;
-    }
-
-    public BigDecimal getFibers() {
-        return fibers;
-    }
-
-    public void setFibers(BigDecimal fibers) {
-        this.fibers = fibers;
     }
 
     public Integer getIconCodePoint() {
