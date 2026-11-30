@@ -59,6 +59,21 @@ adjustment, `quantity` is the desired new balance; the history stores the
 difference and the previous and final balances in the reason. `MEAL_CONSUMPTION`
 is reserved for the meal workflow.
 
+## UML class diagram
+
+The domain diagram is described in PlantUML at
+`docs/diagrams/domain-model.puml`. Generate the PNG and SVG files from the
+command line with:
+
+```bash
+./scripts/generate-domain-class-diagram.sh
+```
+
+The build pipeline also generates both diagrams and publishes them as the
+`domain-class-diagram` artifact of the GitHub Actions run.
+
+![PantryFit domain class UML diagram](docs/diagrams/domain-model.png)
+
 ## Getting started
 
 Requirements:

@@ -58,6 +58,21 @@ Movimentos aceitos: `ENTRY`, `WITHDRAWAL` e `ADJUSTMENT`. Para ajuste, `quantity
 representa o novo saldo desejado; o histórico registra a diferença e os saldos
 anterior e final no motivo. `MEAL_CONSUMPTION` é reservado para o fluxo de refeições.
 
+## Diagrama de classes UML
+
+O diagrama de domínio é descrito em PlantUML em
+`docs/diagrams/domain-model.puml`. Gere os arquivos PNG e SVG pela linha de
+comando com:
+
+```bash
+./scripts/generate-domain-class-diagram.sh
+```
+
+O pipeline de build também gera os diagramas e publica ambos como artefato
+`domain-class-diagram` da execução do GitHub Actions.
+
+![Diagrama UML das classes de domínio do PantryFit](docs/diagrams/domain-model.png)
+
 ## Como executar
 
 Requisitos:
