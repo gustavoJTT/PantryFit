@@ -47,7 +47,13 @@ jobs:
           if-no-files-found: error
 
       - name: Detect code smells with PMD
-        run: ./mvnw --batch-mode --no-transfer-progress pmd:pmd
+        run: |
+          ./mvnw --batch-mode --no-transfer-progress pmd:pmd
+          if ! grep -q "ForLoopCanBeForeach" target/reports/pmd.html; then
+            echo "PMD did not report the intentional code-smell canary." >&2
+            exit 1
+          fi
+          echo "PMD detected the intentional ForLoopCanBeForeach code smell."
 
       - name: Upload PMD code smell report
         if: always()

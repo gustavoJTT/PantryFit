@@ -84,7 +84,9 @@ Execute o PMD pela linha de comando para gerar o relatório HTML em
 
 O relatório usa regras de boas práticas, design e performance. A pipeline também
 executa a análise e publica o relatório como artefato `pmd-code-smells`. A
-presença de achados, por si só, não reprova o build.
+presença de achados, por si só, não reprova o build. Um canário intencional em
+`src/test/java/br/com/pantryfit/PmdCodeSmellCanaryTest.java` permite à pipeline
+confirmar que a regra `ForLoopCanBeForeach` está sendo detectada.
 
 ## Como executar
 

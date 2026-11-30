@@ -85,7 +85,9 @@ Run PMD from the command line to generate the HTML report at
 
 The report uses best-practices, design, and performance rules. The pipeline
 also runs the analysis and publishes its report as the `pmd-code-smells`
-artifact. Findings alone do not fail the build.
+artifact. Findings alone do not fail the build. An intentional canary in
+`src/test/java/br/com/pantryfit/PmdCodeSmellCanaryTest.java` lets the pipeline
+confirm that the `ForLoopCanBeForeach` rule is detected.
 
 ## Getting started
 
