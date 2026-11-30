@@ -1,0 +1,88 @@
+@startuml
+!pragma layout smetana
+
+title PantryFit - Domain Class Diagram
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam packageStyle rectangle
+
+abstract class NutritionalInfo {
+  calories: BigDecimal
+  proteins: BigDecimal
+  carbohydrates: BigDecimal
+  fats: BigDecimal
+  fibers: BigDecimal
+}
+
+class User {
+  id: Long
+  username: String
+  passwordHash: String
+  displayName: String
+  createdAt: Instant
+}
+
+class PantryItem {
+  id: Long
+  name: String
+  category: String
+  unit: MeasurementUnit
+  quantity: BigDecimal
+  minimumQuantity: BigDecimal
+  caloriesPer100g: BigDecimal
+  proteinsPer100g: BigDecimal
+  carbohydratesPer100g: BigDecimal
+  fatsPer100g: BigDecimal
+  fibersPer100g: BigDecimal
+}
+
+class Meal {
+  id: UUID
+  name: String
+  time: LocalTime
+  period: String
+  iconCodePoint: Integer
+}
+
+class MealItem {
+  id: Long
+  name: String
+  fromPantry: Boolean
+  quantityG: BigDecimal
+}
+
+class StockMovement {
+  id: Long
+  type: StockMovementType
+  quantity: BigDecimal
+  reason: String
+  occurredAt: Instant
+}
+
+enum MeasurementUnit {
+  GRAM
+  MILLILITER
+  UNIT
+}
+
+enum StockMovementType {
+  ENTRY
+  WITHDRAWAL
+  ADJUSTMENT
+  MEAL_CONSUMPTION
+}
+
+Meal --|> NutritionalInfo
+MealItem --|> NutritionalInfo
+
+User "1" -- "0..*" PantryItem : owns
+User "1" -- "0..*" Meal : records
+Meal "1" *-- "0..*" MealItem : contains
+PantryItem "0..1" -- "0..*" MealItem : ingredient source
+PantryItem "1" *-- "0..*" StockMovement : movement history
+Meal "0..1" -- "0..*" StockMovement : consumption source
+
+PantryItem --> MeasurementUnit
+StockMovement --> StockMovementType
+@enduml
