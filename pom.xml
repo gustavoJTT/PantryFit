@@ -119,6 +119,12 @@
 					<printFailingErrors>true</printFailingErrors>
 					<minimumTokens>100</minimumTokens>
 					<ignoreAnnotations>true</ignoreAnnotations>
+					<includeTests>true</includeTests>
+					<rulesets>
+						<ruleset>/category/java/bestpractices.xml</ruleset>
+						<ruleset>/category/java/design.xml</ruleset>
+						<ruleset>/category/java/performance.xml</ruleset>
+					</rulesets>
 				</configuration>
 				<executions>
 					<execution>
