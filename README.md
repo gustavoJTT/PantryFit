@@ -66,8 +66,14 @@ Check the Java coding style with the Google Java Style rules:
 ./mvnw checkstyle:check
 ```
 
+Check for duplicated code with PMD CPD:
+
+```bash
+./mvnw pmd:cpd-check
+```
+
 The same check runs automatically during `./mvnw verify` and in the CI
-pipeline.
+pipelines.
 
 ## License
 

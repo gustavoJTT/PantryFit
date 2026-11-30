@@ -13,7 +13,7 @@ import java.math.BigDecimal;
 
 @Entity
 @Table(name = "meal_items")
-public class MealItem {
+public class MealItem extends NutritionalInfo {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -33,21 +33,6 @@ public class MealItem {
     @Column(name = "is_from_pantry", nullable = false)
     private Boolean fromPantry;
 
-    @Column(nullable = false, precision = 10, scale = 2)
-    private BigDecimal calories;
-
-    @Column(nullable = false, precision = 10, scale = 2)
-    private BigDecimal proteins;
-
-    @Column(nullable = false, precision = 10, scale = 2)
-    private BigDecimal carbohydrates;
-
-    @Column(nullable = false, precision = 10, scale = 2)
-    private BigDecimal fats;
-
-    @Column(nullable = false, precision = 10, scale = 2)
-    private BigDecimal fibers;
-
     @Column(name = "quantity_g", nullable = false, precision = 10, scale = 2)
     private BigDecimal quantityG = BigDecimal.valueOf(100);
 
@@ -57,13 +42,9 @@ public class MealItem {
     public MealItem(String name, Boolean fromPantry, BigDecimal calories,
             BigDecimal proteins, BigDecimal carbohydrates, BigDecimal fats,
             BigDecimal fibers, BigDecimal quantityG) {
+        super(calories, proteins, carbohydrates, fats, fibers);
         this.name = name;
         this.fromPantry = fromPantry;
-        this.calories = calories;
-        this.proteins = proteins;
-        this.carbohydrates = carbohydrates;
-        this.fats = fats;
-        this.fibers = fibers;
         if (quantityG != null) {
             this.quantityG = quantityG;
         }
@@ -103,46 +84,6 @@ public class MealItem {
 
     public void setFromPantry(Boolean fromPantry) {
         this.fromPantry = fromPantry;
-    }
-
-    public BigDecimal getCalories() {
-        return calories;
-    }
-
-    public void setCalories(BigDecimal calories) {
-        this.calories = calories;
-    }
-
-    public BigDecimal getProteins() {
-        return proteins;
-    }
-
-    public void setProteins(BigDecimal proteins) {
-        this.proteins = proteins;
-    }
-
-    public BigDecimal getCarbohydrates() {
-        return carbohydrates;
-    }
-
-    public void setCarbohydrates(BigDecimal carbohydrates) {
-        this.carbohydrates = carbohydrates;
-    }
-
-    public BigDecimal getFats() {
-        return fats;
-    }
-
-    public void setFats(BigDecimal fats) {
-        this.fats = fats;
-    }
-
-    public BigDecimal getFibers() {
-        return fibers;
-    }
-
-    public void setFibers(BigDecimal fibers) {
-        this.fibers = fibers;
     }
 
     public BigDecimal getQuantityG() {

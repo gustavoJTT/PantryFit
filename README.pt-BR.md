@@ -66,8 +66,14 @@ Verifique o padrão de codificação Java usando as regras do Google Java Style:
 ./mvnw checkstyle:check
 ```
 
+Verifique código duplicado com o PMD CPD:
+
+```bash
+./mvnw pmd:cpd-check
+```
+
 A mesma verificação é executada automaticamente durante `./mvnw verify` e no
-pipeline de CI.
+nos pipelines de CI.
 
 ## Licença
 
