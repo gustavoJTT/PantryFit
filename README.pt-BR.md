@@ -73,6 +73,19 @@ O pipeline de build também gera os diagramas e publica ambos como artefato
 
 ![Diagrama UML das classes de domínio do PantryFit](docs/diagrams/domain-model.png)
 
+## Detecção de code smells
+
+Execute o PMD pela linha de comando para gerar o relatório HTML em
+`target/reports/pmd.html`:
+
+```bash
+./mvnw --batch-mode --no-transfer-progress pmd:pmd
+```
+
+O relatório usa regras de boas práticas, design e performance. A pipeline também
+executa a análise e publica o relatório como artefato `pmd-code-smells`. A
+presença de achados, por si só, não reprova o build.
+
 ## Como executar
 
 Requisitos:

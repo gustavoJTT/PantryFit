@@ -46,6 +46,17 @@ jobs:
             docs/diagrams/domain-model.svg
           if-no-files-found: error
 
+      - name: Detect code smells with PMD
+        run: ./mvnw --batch-mode --no-transfer-progress pmd:pmd
+
+      - name: Upload PMD code smell report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pmd-code-smells
+          path: target/reports/pmd.html
+          if-no-files-found: ignore
+
       - name: Detect deprecated code, run tests and package
         run: ./mvnw --batch-mode --no-transfer-progress verify
         env:
