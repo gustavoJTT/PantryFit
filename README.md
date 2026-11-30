@@ -42,9 +42,22 @@ PantryFit is also an academic and portfolio project focused on software engineer
 - [Portuguese glossary](docs/pt-BR/GLOSSARIO.md)
 - [Portuguese project README](README.pt-BR.md)
 
-## Current status
+## Available API
 
-The project is in the early stages of development. The documentation, backend structure, business rules, and persistence layer are being organized progressively.
+The API uses HTTP Basic: register an account and send its username and password
+with each protected request. Passwords are stored with BCrypt. Each account can
+access only its own pantry items.
+
+- `POST /api/users/register` - creates an account;
+- `POST /api/auth/login` and `GET /api/users/me` - return the authenticated account;
+- `GET|POST /api/pantry-items` - lists or creates items;
+- `GET|PUT|DELETE /api/pantry-items/{itemId}` - reads, updates, or deletes an item;
+- `GET|POST /api/pantry-items/{itemId}/movements` - reads or creates stock movements.
+
+Supported movement types are `ENTRY`, `WITHDRAWAL`, and `ADJUSTMENT`. For an
+adjustment, `quantity` is the desired new balance; the history stores the
+difference and the previous and final balances in the reason. `MEAL_CONSUMPTION`
+is reserved for the meal workflow.
 
 ## Getting started
 

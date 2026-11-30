@@ -170,4 +170,9 @@ public class PantryItem {
     public List<StockMovement> getStockMovements() {
         return stockMovements;
     }
+
+    public void addStockMovement(StockMovement movement) {
+        stockMovements.add(movement);
+        movement.setPantryItem(this);
+    }
 }
