@@ -42,9 +42,21 @@ O PantryFit também é um projeto acadêmico e de portfólio, com foco em engenh
 - [Glossary in English](docs/en/GLOSSARY.md)
 - [README do projeto em inglês](README.md)
 
-## Status atual
+## API disponível
 
-O projeto está nos estágios iniciais de desenvolvimento. A documentação, a estrutura do backend, as regras de negócio e a camada de persistência estão sendo organizadas progressivamente.
+A API usa HTTP Basic: cadastre a conta e envie o usuário e a senha em cada
+requisição protegida. As senhas são armazenadas com BCrypt. Cada conta acessa
+somente seus próprios itens do pantry.
+
+- `POST /api/users/register` - cria uma conta;
+- `POST /api/auth/login` e `GET /api/users/me` - retornam a conta autenticada;
+- `GET|POST /api/pantry-items` - lista ou cria itens;
+- `GET|PUT|DELETE /api/pantry-items/{itemId}` - consulta, atualiza ou remove;
+- `GET|POST /api/pantry-items/{itemId}/movements` - consulta ou registra movimentações.
+
+Movimentos aceitos: `ENTRY`, `WITHDRAWAL` e `ADJUSTMENT`. Para ajuste, `quantity`
+representa o novo saldo desejado; o histórico registra a diferença e os saldos
+anterior e final no motivo. `MEAL_CONSUMPTION` é reservado para o fluxo de refeições.
 
 ## Como executar
 

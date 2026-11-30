@@ -13,6 +13,7 @@ import jakarta.persistence.Table;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 @Entity
 @Table(name = "users")
@@ -64,7 +65,7 @@ public class User {
 
     private void normalizeUsername() {
         if (username != null) {
-            username = username.toLowerCase();
+            username = username.toLowerCase(Locale.ROOT);
         }
     }
 
