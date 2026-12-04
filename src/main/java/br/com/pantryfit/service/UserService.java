@@ -17,6 +17,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class UserService {
 
+    private static final String USERNAME_IN_USE = "Username is already in use";
+
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
@@ -35,7 +37,7 @@ public class UserService {
         }
         String username = request.username().toLowerCase(Locale.ROOT);
         if (userRepository.existsByUsername(username)) {
-            throw new ConflictException("Username is already in use");
+            throw new ConflictException(USERNAME_IN_USE);
         }
 
         User user = new User(
@@ -45,7 +47,7 @@ public class UserService {
         try {
             return toResponse(userRepository.saveAndFlush(user));
         } catch (DataIntegrityViolationException exception) {
-            throw new ConflictException("Username is already in use");
+            throw new ConflictException(USERNAME_IN_USE, exception);
         }
     }
 

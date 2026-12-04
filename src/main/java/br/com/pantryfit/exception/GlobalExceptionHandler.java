@@ -34,9 +34,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
-    public ResponseEntity<ApiError> handleUnreadable(
-            HttpMessageNotReadableException exception,
-            HttpServletRequest request) {
+    public ResponseEntity<ApiError> handleUnreadable(HttpServletRequest request) {
         return response(
                 HttpStatus.BAD_REQUEST,
                 "Malformed JSON request",
@@ -78,9 +76,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
-    public ResponseEntity<ApiError> handleDataConflict(
-            DataIntegrityViolationException exception,
-            HttpServletRequest request) {
+    public ResponseEntity<ApiError> handleDataConflict(HttpServletRequest request) {
         return response(
                 HttpStatus.CONFLICT,
                 "The operation conflicts with existing data",

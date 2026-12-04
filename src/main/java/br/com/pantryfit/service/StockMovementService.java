@@ -66,42 +66,56 @@ public class StockMovementService {
     private StockMovement applyMovement(
             PantryItem item,
             StockMovementRequest request) {
-        BigDecimal quantity = request.quantity();
-        StockMovementType type = request.type();
-        if (type == StockMovementType.MEAL_CONSUMPTION) {
-            throw new BadRequestException(
+        return switch (request.type()) {
+            case MEAL_CONSUMPTION -> throw new BadRequestException(
                     "Meal consumption movements are created with a meal");
+            case ENTRY -> applyEntry(item, request.quantity(), request.reason());
+            case WITHDRAWAL -> applyWithdrawal(item, request.quantity(), request.reason());
+            case ADJUSTMENT -> applyAdjustment(item, request.quantity(), request.reason());
+        };
+    }
+
+    private StockMovement applyEntry(
+            PantryItem item,
+            BigDecimal quantity,
+            String reason) {
+        requirePositiveQuantity(quantity);
+        item.setQuantity(item.getQuantity().add(quantity));
+        return new StockMovement(StockMovementType.ENTRY, quantity, reason);
+    }
+
+    private StockMovement applyWithdrawal(
+            PantryItem item,
+            BigDecimal quantity,
+            String reason) {
+        requirePositiveQuantity(quantity);
+        if (item.getQuantity().compareTo(quantity) < 0) {
+            throw new BadRequestException("Insufficient stock");
         }
-        if (type != StockMovementType.ADJUSTMENT && quantity.signum() == 0) {
+        item.setQuantity(item.getQuantity().subtract(quantity));
+        return new StockMovement(StockMovementType.WITHDRAWAL, quantity, reason);
+    }
+
+    private StockMovement applyAdjustment(
+            PantryItem item,
+            BigDecimal targetQuantity,
+            String reason) {
+        BigDecimal previousQuantity = item.getQuantity();
+        BigDecimal difference = targetQuantity.subtract(previousQuantity).abs();
+        if (difference.signum() == 0) {
+            throw new BadRequestException("Adjustment must change the stock quantity");
+        }
+        item.setQuantity(targetQuantity);
+        return new StockMovement(
+                StockMovementType.ADJUSTMENT,
+                difference,
+                adjustmentReason(previousQuantity, targetQuantity, reason));
+    }
+
+    private void requirePositiveQuantity(BigDecimal quantity) {
+        if (quantity.signum() <= 0) {
             throw new BadRequestException("Movement quantity must be greater than zero");
         }
-
-        switch (type) {
-            case ENTRY:
-                item.setQuantity(item.getQuantity().add(quantity));
-                break;
-            case WITHDRAWAL:
-                if (item.getQuantity().compareTo(quantity) < 0) {
-                    throw new BadRequestException("Insufficient stock");
-                }
-                item.setQuantity(item.getQuantity().subtract(quantity));
-                break;
-            case ADJUSTMENT:
-                BigDecimal previousQuantity = item.getQuantity();
-                BigDecimal difference = quantity.subtract(previousQuantity).abs();
-                if (difference.signum() == 0) {
-                    throw new BadRequestException("Adjustment must change the stock quantity");
-                }
-                quantity = difference;
-                item.setQuantity(request.quantity());
-                return new StockMovement(
-                        type,
-                        quantity,
-                        adjustmentReason(previousQuantity, request.quantity(), request.reason()));
-            default:
-                throw new BadRequestException("Unsupported stock movement");
-        }
-        return new StockMovement(type, quantity, request.reason());
     }
 
     private String adjustmentReason(

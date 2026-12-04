@@ -105,13 +105,14 @@ public class PantryItemService {
 
     private void updateStock(PantryItem item, BigDecimal targetQuantity) {
         BigDecimal difference = targetQuantity.subtract(item.getQuantity());
-        if (difference.signum() != 0) {
-            item.addStockMovement(new StockMovement(
-                    StockMovementType.ADJUSTMENT,
-                    difference.abs(),
-                    adjustmentReason(item.getQuantity(), targetQuantity)));
-            item.setQuantity(targetQuantity);
+        if (difference.signum() == 0) {
+            return;
         }
+        item.addStockMovement(new StockMovement(
+                StockMovementType.ADJUSTMENT,
+                difference.abs(),
+                adjustmentReason(item.getQuantity(), targetQuantity)));
+        item.setQuantity(targetQuantity);
     }
 
     private String adjustmentReason(BigDecimal previous, BigDecimal target) {
