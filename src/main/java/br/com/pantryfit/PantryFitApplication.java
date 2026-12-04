@@ -9,8 +9,8 @@ import org.springframework.context.annotation.Import;
 @Import(DatabaseMigrationConfig.class)
 public class PantryFitApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(PantryFitApplication.class, args);
-	}
+    public static void main(String[] args) {
+        SpringApplication.run(PantryFitApplication.class, args);
+    }
 
 }

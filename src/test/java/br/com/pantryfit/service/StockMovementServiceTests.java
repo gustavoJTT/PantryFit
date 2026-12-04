@@ -112,4 +112,30 @@ class StockMovementServiceTests {
                                 BigDecimal.ONE,
                                 "Meal")));
     }
+
+    @Test
+    void entryRejectsZeroQuantity() {
+        assertThrows(
+                BadRequestException.class,
+                () -> stockMovementService.addMovement(
+                        "test",
+                        1L,
+                        new StockMovementRequest(
+                                StockMovementType.ENTRY,
+                                BigDecimal.ZERO,
+                                "Zero")));
+    }
+
+    @Test
+    void adjustmentRejectsUnchangedBalance() {
+        assertThrows(
+                BadRequestException.class,
+                () -> stockMovementService.addMovement(
+                        "test",
+                        1L,
+                        new StockMovementRequest(
+                                StockMovementType.ADJUSTMENT,
+                                BigDecimal.valueOf(100),
+                                "No change")));
+    }
 }
