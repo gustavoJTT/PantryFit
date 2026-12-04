@@ -1,6 +1,6 @@
 package br.com.pantryfit.dto;
 
-import br.com.pantryfit.entity.MeasurementUnit;
+import br.com.pantryfit.domain.MeasurementUnit;
 import java.math.BigDecimal;
 
 public record PantryItemResponse(

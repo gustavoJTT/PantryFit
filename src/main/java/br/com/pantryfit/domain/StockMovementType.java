@@ -1,4 +1,4 @@
-package br.com.pantryfit.entity;
+package br.com.pantryfit.domain;
 
 public enum StockMovementType {
     ENTRY,

@@ -1,5 +1,6 @@
 package br.com.pantryfit.entity;
 
+import br.com.pantryfit.domain.StockMovementType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

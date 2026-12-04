@@ -1,6 +1,6 @@
 package br.com.pantryfit.dto;
 
-import br.com.pantryfit.entity.MeasurementUnit;
+import br.com.pantryfit.domain.MeasurementUnit;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotBlank;

@@ -1,6 +1,9 @@
-package br.com.pantryfit.exception;
+package br.com.pantryfit.controller;
 
 import br.com.pantryfit.dto.ApiError;
+import br.com.pantryfit.exception.BadRequestException;
+import br.com.pantryfit.exception.ConflictException;
+import br.com.pantryfit.exception.ResourceNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.Instant;
 import java.util.List;
