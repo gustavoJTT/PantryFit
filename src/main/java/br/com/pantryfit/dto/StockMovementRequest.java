@@ -1,6 +1,6 @@
 package br.com.pantryfit.dto;
 
-import br.com.pantryfit.entity.StockMovementType;
+import br.com.pantryfit.domain.StockMovementType;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotNull;

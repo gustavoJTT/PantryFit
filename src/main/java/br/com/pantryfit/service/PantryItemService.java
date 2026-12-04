@@ -1,10 +1,10 @@
 package br.com.pantryfit.service;
 
+import br.com.pantryfit.domain.StockMovementType;
 import br.com.pantryfit.dto.PantryItemRequest;
 import br.com.pantryfit.dto.PantryItemResponse;
 import br.com.pantryfit.entity.PantryItem;
 import br.com.pantryfit.entity.StockMovement;
-import br.com.pantryfit.entity.StockMovementType;
 import br.com.pantryfit.entity.User;
 import br.com.pantryfit.exception.ConflictException;
 import br.com.pantryfit.exception.ResourceNotFoundException;

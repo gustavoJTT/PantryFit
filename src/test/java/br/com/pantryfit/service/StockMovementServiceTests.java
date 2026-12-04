@@ -5,11 +5,11 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
+import br.com.pantryfit.domain.MeasurementUnit;
+import br.com.pantryfit.domain.StockMovementType;
 import br.com.pantryfit.dto.StockMovementRequest;
-import br.com.pantryfit.entity.MeasurementUnit;
 import br.com.pantryfit.entity.PantryItem;
 import br.com.pantryfit.entity.StockMovement;
-import br.com.pantryfit.entity.StockMovementType;
 import br.com.pantryfit.entity.User;
 import br.com.pantryfit.exception.BadRequestException;
 import br.com.pantryfit.repository.PantryItemRepository;

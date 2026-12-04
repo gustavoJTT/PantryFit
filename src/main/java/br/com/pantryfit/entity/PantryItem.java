@@ -1,5 +1,6 @@
 package br.com.pantryfit.entity;
 
+import br.com.pantryfit.domain.MeasurementUnit;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

@@ -37,7 +37,9 @@ O PantryFit também é um projeto acadêmico e de portfólio, com foco em engenh
 
 - [Índice da documentação](docs/README.md)
 - [Documento de visão do sistema](docs/pt-BR/VISAO.md)
+- [Arquitetura em camadas](docs/pt-BR/ARQUITETURA.md)
 - [System vision document](docs/en/VISION.md)
+- [Layered architecture](docs/en/ARCHITECTURE.md)
 - [Glossário em português](docs/pt-BR/GLOSSARIO.md)
 - [Glossary in English](docs/en/GLOSSARY.md)
 - [README do projeto em inglês](README.md)
@@ -114,8 +116,14 @@ Verifique código duplicado com o PMD CPD:
 ./mvnw pmd:cpd-check
 ```
 
-A mesma verificação é executada automaticamente durante `./mvnw verify` e no
-nos pipelines de CI.
+Verifique a conformidade de camadas da aplicação com o ArchUnit:
+
+```bash
+./mvnw --batch-mode --no-transfer-progress -Dtest=LayerArchitectureTest test
+```
+
+A mesma verificação é executada automaticamente durante `./mvnw verify` e nos
+pipelines de CI.
 
 ## Licença
 
